@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Form</title>
+    <!-- <link rel="stylesheet" href="userform.css"> -->
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>/* Global Styles */
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            /* background: linear-gradient(135deg, #1e1e2f, #29293d); */
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        
+        /* Form Container */
+        #bookingform {
+            width: 500px;
+            height: 60vh;
+            padding: 0px 25px;
+            background: linear-gradient(135deg, #1e1e2f, #29293d);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            text-align: center;
+            color: #ffffff;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        /* Heading */
+        #bookingform h2 {
+            font-size: 24px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #e0e0e0;
+            position: relative;
+        }
+        
+        #bookingform h2::after {
+            content: "";
+            display: block;
+            width: 80%;
+            height: 3px;
+            background: #4caf50;
+            margin: 4px auto 0;
+            border-radius: 5px;
+        }
+        
+        /* Form Fields */
+        #bookingform div {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        
+        #bookingform label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #cfcfcf;
+            display: block;
+        }
+        
+        /* Input & Select Styling */
+        #bookingform input, 
+        #bookingform select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        /* Placeholder Styling */
+        #bookingform input::placeholder,
+        #bookingform select {
+            color: #b0b0b0;
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        /* Input Focus Effect */
+        #bookingform input:focus,
+        #bookingform select:focus {
+            border: 1px solid #4caf50;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Error Message */
+        .show_error {
+            font-size: 14px;
+            color: #ff5252;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        /* Submit Button */
+        .submit input {
+            width: 100%;
+           padding: 12px;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            
+        }
+        .submit{
+            transition: background 0.4s ease-in,border 0.1s ease-in-out;
+        }
+        /* Button Hover Effect */
+        .submit:hover {
+            background: #0c4b0f;
+            border: 2px solid white;        
+            border-radius: 8px;
+            box-sizing: border-box;
+    
+        }
+        
+        
+        /* Responsive Adjustments */
+        @media (max-width: 450px) {
+            #bookingform {
+                width: 90%;
+            }
+        }
+
+        .goback{
+            color: red;
+            
+            font-size: 45px;
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            right: -25px;
+            transition: color 0.5s ease-in-out;
+        }
+        .goback:hover{
+            color: orangered;
+        }
+       
+        </style>
+
+</head>
+<body>
+<form onload="fetchData()" id="bookingform" action="">
+   
+        <h2>TICKET BOOKING </h2>
+        <div style="display: flex; gap: 20px;">
+
+            <input type="hidden" id="bookingId">  
+       <div>
+        <div>
+            <label for="name" style="text-align: center;">Name :</label>
+            <input type="text" id="name" name="name" placeholder="Full Name">
+        </div>
+
+        <div>
+            <label for="email" style="text-align: center;">Email :</label>
+            <input type="text" id="email" name="name" placeholder="Email">
+        </div>
+
+        <div>
+            <label for="contact" style="text-align: center;">Contact :</label>
+            <input type="text" id="contact" name="email" placeholder="Contact">
+        </div>
+        </div>
+
+<div>
+        <div>   
+            <label for="person" style="text-align: center;">Person :</label>
+            <input type="text" id="person" name="person" placeholder="No. of Persons">
+        </div>
+
+        <div>
+            <label for="class" style="text-align: center;">Class Category :</label>
+            <select id="select" name="select" >
+                <option value="0">Select</option>
+                <option data-rate="200" value="silver">Silver</option>
+                <option data-rate="280" value="gold">Gold</option>
+                <option data-rate="350" value="platinum">Platinum</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="meals" style="text-align: center;">Meals :</label>
+            <select id="meals" name="meals" >
+                <option data-rate="0" value="None">None</option>
+                <option value="popcorn">Pop Corn</option>
+                <option value="cold drink">Cold Drink</option>
+                <option value="water bottle">Water Bottle</option>
+            </select>
+        </div>
+
+        </div>
+        </div>
+        <p class="show_error"></p>
+
+        <div class="submit">
+            <input onclick="return insert()" id="submit" type="submit" value="Confirm Booking">
+        </div>
+        
+
+</form>
+
+
+<div id="update"></div>
+
+  <!-- sweet aleart -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+<script>
+VANTA.BIRDS({
+  el: "body",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00
+})
+</script>
+</body>
+</html>

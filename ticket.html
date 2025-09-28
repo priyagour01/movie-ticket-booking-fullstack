@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ticket Booking</title>
+  <style>
+    /* Booking Card Style */
+    .booking-card { 
+      border: 1px solid #ccc; 
+      padding: 15px; 
+      margin: 10px; 
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 250px; /* fixed width so they align properly */
+      background: #fff;
+    }
+
+    .highlight { 
+      font-weight: bold; 
+      color: green; 
+    }
+
+    .btn { 
+      margin-right: 5px; 
+      cursor: pointer; 
+    }
+
+    .save-btn, .cancel-btn { 
+      background: #4CAF50; 
+      color: white; 
+      border: none; 
+      padding: 5px 10px; 
+      border-radius: 5px;
+    }
+
+    /* Container for all bookings */
+    #booking-list {
+      display: flex;           /* side by side layout */
+      flex-wrap: wrap;         /* next line pe shift ho jaye */
+      gap: 15px;               /* cards ke beech gap */
+      justify-content: center; /* center align */
+    }
+  </style>
+</head>
+<body>
+
+<h2>TICKET BOOKING</h2>
+<form id="bookingform">
+   Name: <input type="text" id="name" placeholder="Name" required> <br><br>
+   Email: <input type="email" id="email" placeholder="Email" required> <br><br>
+   Contact:  <input type="text" id="contact" placeholder="Contact" required> <br><br>
+   Person: <input type="number" id="person" placeholder="Persons" required><br><br>
+    <select id="select">
+        <option value="">Select Class</option>
+        <option value="silver" data-rate="200">Silver</option>
+        <option value="gold" data-rate="280">Gold</option>
+        <option value="platinum" data-rate="350">Platinum</option>
+    </select>
+    <select id="meals">
+        <option value="None">None</option>
+        <option value="popcorn">Pop Corn</option>
+        <option value="cold_drink">Cold Drink</option>
+        <option value="water_bottle">Water Bottle</option>
+    </select>
+    <button type="submit">Confirm Booking</button>
+</form>
+
+<h2>All Bookings</h2>
+<div id="booking-list">
+  <!-- Example Booking Cards -->
+  <div class="booking-card">Booking 1</div>
+  <div class="booking-card">Booking 2</div>
+  <div class="booking-card">Booking 3</div>
+  <div class="booking-card">Booking 4</div>
+</div>
+
+<script src="ticket.js" defer></script>
+</body>
+</html>
